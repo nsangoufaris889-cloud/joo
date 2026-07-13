@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LessGooo · Learn IT Skills</title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background: #f8fafc;
+      color: #222222;
+    }
+    .shadow-soft {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .shadow-card {
+      box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+    .btn-primary {
+      background: #2563EB;
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px #2563EB60;
+    }
+    .btn-outline {
+      border: 1.5px solid #2563EB;
+      color: #2563EB;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: #2563EB10;
+    }
+    .text-accent {
+      color: #2563EB;
+    }
+    .text-emerald {
+      color: #10B981;
+    }
+    .transition-smooth {
+      transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .modal-bg {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+    }
+    .modal-card {
+      max-width: 420px;
+      width: 100%;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.25s ease-out;
+    }
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-slide-down {
+      animation: slideDown 0.3s ease-out;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .course-card {
+      cursor: pointer;
+    }
+    .course-card:hover {
+      transform: translateY(-3px);
+    }
+    .lesson-item {
+      border-left: 3px solid transparent;
+      padding-left: 12px;
+      cursor: pointer;
+    }
+    .lesson-item.active {
+      border-left-color: #2563EB;
+      background: #f0f7ff;
+    }
+    .lesson-item.completed {
+      border-left-color: #10B981;
+    }
+    .progress-bar {
+      transition: width 0.8s ease;
+    }
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+    }
+    .code-block .keyword {
+      color: #c084fc;
+    }
+    .code-block .string {
+      color: #34d399;
+    }
+    .code-block .comment {
+      color: #94a3b8;
+    }
+    .code-block .function {
+      color: #60a5fa;
+    }
+    .code-block .number {
+      color: #f472b6;
+    }
+    .tip-box {
+      background: #f0f7ff;
+      border-left: 4px solid #2563EB;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    .warning-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    .success-box {
+      background: #ecfdf5;
+      border-left: 4px solid #10b981;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+    .lesson-content h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .lesson-content h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .lesson-content p {
+      margin: 0.75rem 0;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .lesson-content ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+      margin: 0.75rem 0;
+    }
+    .lesson-content li {
+      margin: 0.5rem 0;
+      line-height: 1.6;
+    }
+    .lesson-content .code-block {
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100/60 shadow-soft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+        <span class="text-2xl font-extrabold tracking-tight text-[#222222]">Less<span class="text-[#2563EB]">Gooo</span></span>
+        <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider text-gray-400 border border-gray-200 rounded-full px-2 py-0.5 ml-1">v3.0</span>
+      </div>
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-700">
+        <a href="#" onclick="showPage('home')" class="hover:text-[#2563EB] transition" id="nav-home">Home</a>
+        <a href="#" onclick="showPage('courses')" class="hover:text-[#2563EB] transition" id="nav-courses">Courses</a>
+        <a href="#" onclick="showPage('mycourses')" class="hover:text-[#2563EB] transition" id="nav-mycourses">My Learning</a>
+        <a href="#" onclick="showPage('community')" class="hover:text-[#2563EB] transition">Community</a>
+        <a href="#" onclick="showPage('certificates')" class="hover:text-[#2563EB] transition">Certificates</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="authButtons">
+          <button onclick="openLoginModal()" class="hidden sm:inline-block text-sm font-medium text-gray-700 hover:text-[#2563EB] transition">Log in</button>
+          <button onclick="openRegisterModal()" class="btn-primary rounded-full px-5 py-2 text-sm font-semibold shadow-sm transition-smooth">Sign up</button>
+        </div>
+        <div id="userMenu" class="hidden flex items-center gap-3">
+          <span id="userGreeting" class="text-sm font-medium text-gray-700 hidden sm:inline"></span>
+          <div class="w-8 h-8 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-sm font-semibold cursor-pointer" onclick="showPage('profile')">
+            <span id="userInitial">J</span>
+          </div>
+          <button onclick="logoutUser()" class="text-xs text-gray-500 hover:text-red-500 transition">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+        <button class="lg:hidden ml-1 text-gray-600 text-xl"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-[999] flex items-center justify-center modal-bg p-4" onclick="if(event.target===this) closeLoginModal()">
+    <div class="modal-card bg-white rounded-2xl shadow-2xl p-8 relative animate-fade-in-up">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-5 text-gray-400 hover:text-gray-700 text-xl"><i class="fas fa-times"></i></button>
+      <div class="text-center mb-6">
+        <span class="text-2xl font-extrabold">Less<span class="text-[#2563EB]">Gooo</span></span>
+        <h3 class="text-xl font-bold mt-2">Welcome back</h3>
+        <p class="text-sm text-gray-500">Login to continue learning</p>
+      </div>
+      <div id="loginMessage" class="hidden mb-4 p-3 rounded-xl text-sm animate-slide-down"></div>
+      <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" id="loginEmail" value="student@lessgooo.com" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Password</label>
+          <input type="password" id="loginPassword" value="password123" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" required />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="w-full btn-primary rounded-xl py-3 font-semibold text-base shadow-md shadow-blue-500/20">
+          <span id="loginBtnText">Log in</span>
+          <span id="loginBtnSpinner" class="hidden"><i class="fas fa-spinner fa-spin"></i> Logging in...</span>
+        </button>
+      </form>
+      <div class="mt-5 text-center text-sm text-gray-500">
+        <p>Don't have an account? <a href="#" onclick="closeLoginModal(); openRegisterModal();" class="text-[#2563EB] font-semibold">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== REGISTER MODAL ===== -->
+  <div id="registerModal" class="hidden fixed inset-0 z-[999] flex items-center justify-center modal-bg p-4" onclick="if(event.target===this) closeRegisterModal()">
+    <div class="modal-card bg-white rounded-2xl shadow-2xl p-8 relative animate-fade-in-up">
+      <button onclick="closeRegisterModal()" class="absolute top-4 right-5 text-gray-400 hover:text-gray-700 text-xl"><i class="fas fa-times"></i></button>
+      <div class="text-center mb-6">
+        <span class="text-2xl font-extrabold">Less<span class="text-[#2563EB]">Gooo</span></span>
+        <h3 class="text-xl font-bold mt-2">Create Account</h3>
+        <p class="text-sm text-gray-500">Start your learning journey today</p>
+      </div>
+      <div id="registerMessage" class="hidden mb-4 p-3 rounded-xl text-sm animate-slide-down"></div>
+      <form id="registerForm" class="space-y-4" onsubmit="handleRegister(event)">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Full Name</label>
+          <input type="text" id="registerName" value="John Doe" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" id="registerEmail" value="john@example.com" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Password</label>
+          <input type="password" id="registerPassword" value="password123" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-gray-200 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 outline-none transition" required />
+        </div>
+        <button type="submit" class="w-full btn-primary rounded-xl py-3 font-semibold text-base shadow-md shadow-blue-500/20">
+          <span id="registerBtnText">Create Account</span>
+          <span id="registerBtnSpinner" class="hidden"><i class="fas fa-spinner fa-spin"></i> Creating...</span>
+        </button>
+      </form>
+      <div class="mt-5 text-center text-sm text-gray-500">
+        <p>Already have an account? <a href="#" onclick="closeRegisterModal(); openLoginModal();" class="text-[#2563EB] font-semibold">Log in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="pt-20">
+
+    <!-- ===== HOME PAGE ===== -->
+    <div id="page-home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 md:p-12 mb-8">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-[#222222]">Learn IT Skills <span class="text-[#2563EB]">That Get You Hired</span></h1>
+        <p class="text-lg text-gray-600 mt-3 max-w-2xl">Interactive courses, coding exercises, real-world projects, and certificates.</p>
+        <button onclick="showPage('courses')" class="btn-primary rounded-full px-8 py-3 mt-4 font-semibold">Explore Courses →</button>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-6">🔥 Trending Courses</h2>
+      <div id="home-courses" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-12">
+        <div class="bg-white rounded-xl p-6 shadow-card text-center">
+          <div class="text-3xl text-[#2563EB]"><i class="fas fa-video"></i></div>
+          <div class="text-2xl font-bold mt-2">200+</div>
+          <div class="text-sm text-gray-500">Video Lessons</div>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-card text-center">
+          <div class="text-3xl text-emerald"><i class="fas fa-code"></i></div>
+          <div class="text-2xl font-bold mt-2">500+</div>
+          <div class="text-sm text-gray-500">Coding Exercises</div>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-card text-center">
+          <div class="text-3xl text-[#2563EB]"><i class="fas fa-project-diagram"></i></div>
+          <div class="text-2xl font-bold mt-2">50+</div>
+          <div class="text-sm text-gray-500">Real Projects</div>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-card text-center">
+          <div class="text-3xl text-emerald"><i class="fas fa-certificate"></i></div>
+          <div class="text-2xl font-bold mt-2">12k+</div>
+          <div class="text-sm text-gray-500">Certificates Issued</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COURSES PAGE ===== -->
+    <div id="page-courses" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h2 class="text-3xl font-bold mb-2">All Courses</h2>
+      <p class="text-gray-500 mb-6">Choose your path and start learning today</p>
+      <div id="all-courses" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- ===== MY COURSES PAGE ===== -->
+[O    <div id="page-mycourses" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h2 class="text-3xl font-bold mb-2">My Learning</h2>
+      <p class="text-gray-500 mb-6">Track your progress and continue where you left off</p>
+      <div id="my-courses-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="text-center py-12 text-gray-400 col-span-2">
+          <i class="fas fa-book-open text-4xl mb-3"></i>
+          <p>You haven't enrolled in any courses yet.</p>
+          <button onclick="showPage('courses')" class="btn-primary rounded-full px-6 py-2 mt-3 text-sm">Browse Courses</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COURSE DETAIL / LEARNING PAGE ===== -->
+    <div id="page-course-detail" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <button onclick="closeCourseDetail()" class="text-[#2563EB] hover:underline mb-4"><i class="fas fa-arrow-left"></i> Back to courses</button>
+      <div id="course-detail-content"></div>
+    </div>
+
+    <!-- ===== CERTIFICATES PAGE ===== -->
+    <div id="page-certificates" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h2 class="text-3xl font-bold mb-2">My Certificates</h2>
+      <p class="text-gray-500 mb-6">Showcase your achievements</p>
+      <div id="certificates-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="text-center py-12 text-gray-400 col-span-3">
+          <i class="fas fa-award text-4xl mb-3"></i>
+          <p>Complete courses to earn certificates</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COMMUNITY PAGE ===== -->
+    <div id="page-community" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h2 class="text-3xl font-bold mb-2">Community</h2>
+      <p class="text-gray-500 mb-6">Connect with fellow learners</p>
+      <div class="bg-white rounded-xl shadow-card p-6">
+        <div class="flex gap-4 items-start mb-4">
+          <div class="w-10 h-10 rounded-full bg-[#2563EB]/20 flex items-center justify-center text-[#2563EB]"><i class="fas fa-user"></i></div>
+          <div class="flex-1">
+            <div class="flex justify-between"><span class="font-semibold">Sarah Johnson</span><span class="text-xs text-gray-400">2h ago</span></div>
+            <p class="text-sm text-gray-600 mt-1">Just completed the Python Mastery course! The projects were amazing 🚀</p>
+            <div class="flex gap-4 mt-2 text-xs text-gray-400"><span><i class="far fa-heart"></i> 12</span><span><i class="far fa-comment"></i> 5</span></div>
+          </div>
+        </div>
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 rounded-full bg-emerald/20 flex items-center justify-center text-emerald"><i class="fas fa-user"></i></div>
+          <div class="flex-1">
+            <div class="flex justify-between"><span class="font-semibold">Mike Chen</span><span class="text-xs text-gray-400">5h ago</span></div>
+            <p class="text-sm text-gray-600 mt-1">Anyone working on the Fullstack JS course? Let's study together!</p>
+            <div class="flex gap-4 mt-2 text-xs text-gray-400"><span><i class="far fa-heart"></i> 8</span><span><i class="far fa-comment"></i> 3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PROFILE PAGE ===== -->
+    <div id="page-profile" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h2 class="text-3xl font-bold mb-6">Profile</h2>
+      <div class="bg-white rounded-xl shadow-card p-8">
+        <div class="flex items-center gap-6 mb-6">
+          <div class="w-20 h-20 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-3xl font-bold">
+            <span id="profileInitial">J</span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold" id="profileName">John Doe</h3>
+            <p class="text-gray-500" id="profileEmail">student@lessgooo.com</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#F5F5F5] rounded-xl p-4 text-center">
+            <div class="text-2xl font-bold text-[#2563EB]" id="profileCourses">0</div>
+            <div class="text-xs text-gray-500">Courses Enrolled</div>
+          </div>
+          <div class="bg-[#F5F5F5] rounded-xl p-4 text-center">
+            <div class="text-2xl font-bold text-emerald" id="profileCertificates">0</div>
+            <div class="text-xs text-gray-500">Certificates</div>
+          </div>
+          <div class="bg-[#F5F5F5] rounded-xl p-4 text-center">
+            <div class="text-2xl font-bold text-[#2563EB]" id="profileProgress">0%</div>
+            <div class="text-xs text-gray-500">Average Progress</div>
+          </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-gray-100">
+          <button onclick="logoutUser(); showPage('home')" class="text-red-500 hover:text-red-700 text-sm font-medium"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-white border-t border-gray-100 mt-12 pt-8 pb-6 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto text-center text-xs text-gray-400">
+      <span class="font-extrabold text-[#222222]">Less<span class="text-[#2563EB]">Gooo</span></span> · Learn. Build. Succeed. · © 2026
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // COMPLETE COURSE DATA
+    // ============================================================
+    const COURSES = [{
+      id: 1,
+      title: 'Python Mastery',
+      category: 'Programming',
+      level: 'Beginner',
+      duration: '12h',
+      rating: 4.8,
+      icon: 'fab fa-python',
+      color: 'from-[#2563EB]/10 to-[#2563EB]/5',
+      iconColor: 'text-[#2563EB]',
+      description: 'Master Python from zero to hero with real projects, data structures, and algorithms.',
+      instructor: 'Dr. Sarah Kim',
+      lessons: [{
+          title: 'Introduction to Python',
+          content: `
+              <h2>Welcome to Python! 🐍</h2>
+              <p>Python is a powerful, easy-to-learn programming language that's used everywhere - from web development to data science and AI.</p>
+              
+              <h3>Why Python?</h3>
+              <ul>
+                <li><strong>Beginner-friendly</strong> - Simple, readable syntax</li>
+                <li><strong>Versatile</strong> - Web, data, AI, automation, and more</li>
+                <li><strong>Huge community</strong> - Thousands of libraries and resources</li>
+                <li><strong>High demand</strong> - One of the most sought-after skills</li>
+              </ul>
+
+              <div class="tip-box">
+                <strong>💡 Did you know?</strong> Python was named after the comedy group Monty Python, not the snake!
+              </div>
+
+              <h3>Your First Python Program</h3>
+              <p>Let's write the classic "Hello, World!" program:</p>
+              <div class="code-block">
+                <span class="comment"># This is a comment</span>
+                <span class="keyword">print</span>(<span class="string">"Hello, World!"</span>)
+              </div>
+
+              <p>When you run this code, it will display: <strong>Hello, World!</strong></p>
+
+              <div class="success-box">
+                <strong>✅ Key Takeaway:</strong> The <code>print()</code> function outputs text to the console.
+              </div>
+            `
+        },
+        {
+          title: 'Variables and Data Types',
+          content: `
+              <h2>Variables & Data Types</h2>
+              <p>Variables store data in your program. Think of them as labeled boxes where you can keep information.</p>
+
+              <h3>Basic Data Types</h3>
+              <ul>
+                <li><strong>String (str)</strong> - Text: <code>"Hello"</code></li>
+                <li><strong>Integer (int)</strong> - Whole numbers: <code>42</code></li>
+                <li><strong>Float (float)</strong> - Decimal numbers: <code>3.14</code></li>
+                <li><strong>Boolean (bool)</strong> - True/False: <code>True</code></li>
+                <li><strong>List</strong> - Ordered collection: <code>[1, 2, 3]</code></li>
+              </ul>
+
+              <h3>Creating Variables</h3>
+              <div class="code-block">
+                <span class="comment"># String</span>
+                name = <span class="string">"Alice"</span>
+                
+                <span class="comment"># Integer</span>
+                age = <span class="number">25</span>
+                
+                <span class="comment"># Float</span>
+                height = <span class="number">5.8</span>
+                
+                <span class="comment"># Boolean</span>
+                is_student = <span class="keyword">True</span>
+                
+                <span class="comment"># Print all variables</span>
+                <span class="keyword">print</span>(name, age, height, is_student)
+              </div>
+
+              <div class="tip-box">
+                <strong>💡 Variable Naming Rules:</strong>
+                <ul>
+                  <li>Must start with a letter or underscore</li>
+                  <li>Can contain letters, numbers, and underscores</li>
+                  <li>Case-sensitive (name and Name are different)</li>
+                  <li>Use descriptive names: <code>user_age</code> not <code>ua</code></li>
+                </ul>
+              </div>
+
+              <h3>Type Conversion</h3>
+              <p>You can convert between types:</p>
+              <div class="code-block">
+                <span class="comment"># Convert string to integer</span>
+                num_str = <span class="string">"42"</span>
+                num_int = <span class="keyword">int</span>(num_str)
+                
+                <span class="comment"># Convert integer to string</span>
+                num = <span class="number">100</span>
+                num_str = <span class="keyword">str</span>(num)
+                
+                <span class="comment"># Check the type</span>
+                <span class="keyword">print</span>(<span class="keyword">type</span>(num_str))  <span class="comment"># <class 'str'></span>
+              </div>
+            `
+        },
+        {
+          title: 'Control Flow (If/Else)',
+          content: `
+              <h2>Control Flow: Making Decisions</h2>
+              <p>Control flow allows your program to make decisions based on conditions.</p>
+
+              <h3>The If Statement</h3>
+              <div class="code-block">
+                age = <span class="number">18</span>
+                
+                <span class="keyword">if</span> age >= <span class="number">18</span>:
+                    <span class="keyword">print</span>(<span class="string">"You can vote!"</span>)
+                <span class="keyword">else</span>:
+                    <span class="keyword">print</span>(<span class="string">"Too young to vote"</span>)
+              </div>
+
+              <h3>Elif (Else If)</h3>
+              <div class="code-block">
+                score = <span class="number">85</span>
+                
+                <span class="keyword">if</span> score >= <span class="number">90</span>:
+                    grade = <span class="string">"A"</span>
+                <span class="keyword">elif</span> score >= <span class="number">80</span>:
+                    grade = <span class="string">"B"</span>
+                <span class="keyword">elif</span> score >= <span class="number">70</span>:
+                    grade = <span class="string">"C"</span>
+                <span class="keyword">else</span>:
+                    grade = <span class="string">"F"</span>
+                
+                <span class="keyword">print</span>(<span class="string">f"Your grade is {grade}"</span>)
+              </div>
+
+              <div class="warning-box">
+                <strong>⚠️ Important:</strong> Indentation matters in Python! Always indent code inside if/else blocks with 4 spaces.
+              </div>
+
+              <h3>Comparison Operators</h3>
+              <ul>
+                <li><code>==</code> - Equal to</li>
+                <li><code>!=</code> - Not equal to</li>
+                <li><code>></code> - Greater than</li>
+                <li><code><</code> - Less than</li>
+                <li><code>>=</code> - Greater than or equal to</li>
+                <li><code><=</code> - Less than or equal to</li>
+              </ul>
+            `
+        },
+        {
+          title: 'Loops (For & While)',
+          content: `
+              <h2>Loops: Repeating Actions</h2>
+              <p>Loops let you repeat code multiple times.</p>
+
+              <h3>For Loops</h3>
+              <p>Iterate over a sequence:</p>
+              <div class="code-block">
+                <span class="comment"># Loop through a list</span>
+                fruits = [<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"cherry"</span>]
+                <span class="keyword">for</span> fruit <span class="keyword">in</span> fruits:
+                    <span class="keyword">print</span>(fruit)
+                
+                <span class="comment"># Loop with range</span>
+                <span class="keyword">for</span> i <span class="keyword">in</span> <span class="keyword">range</span>(<span class="number">5</span>):
+                    <span class="keyword">print</span>(<span class="string">f"Number: {i}"</span>)
+              </div>
+
+              <h3>While Loops</h3>
+              <p>Repeat while a condition is true:</p>
+              <div class="code-block">
+                count = <span class="number">0</span>
+                <span class="keyword">while</span> count < <span class="number">5</span>:
+                    <span class="keyword">print</span>(<span class="string">f"Count: {count}"</span>)
+                    count += <span class="number">1</span>  <span class="comment"># Increment</span>
+              </div>
+
+              <div class="tip-box">
+                <strong>💡 Pro Tip:</strong> Use <code>break</code> to exit a loop early and <code>continue</code> to skip the rest of the current iteration.
+              </div>
+            `
+        },
+        {
+          title: 'Functions',
+          content: `
+              <h2>Functions: Reusable Code Blocks</h2>
+              <p>Functions help you organize code and avoid repetition.</p>
+
+              <h3>Defining a Function</h3>
+              <div class="code-block">
+                <span class="keyword">def</span> <span class="function">greet</span>(name):
+                    <span class="string">"""Greet a person by name."""</span>
+                    <span class="keyword">return</span> <span class="string">f"Hello, {name}!"</span>
+                
+                <span class="comment"># Call the function</span>
+                message = <span class="function">greet</span>(<span class="string">"Alice"</span>)
+                <span class="keyword">print</span>(message)  <span class="comment"># Hello, Alice!</span>
+              </div>
+
+              <h3>Function Parameters</h3>
+              <div class="code-block">
+                <span class="keyword">def</span> <span class="function">add</span>(a, b):
+                    <span class="keyword">return</span> a + b
+                
+                <span class="comment"># Default parameter</span>
+                <span class="keyword">def</span> <span class="function">greet</span>(name=<span class="string">"Guest"</span>):
+                    <span class="keyword">print</span>(<span class="string">f"Welcome, {name}!"</span>)
+                
+                <span class="function">greet</span>()  <span class="comment"># Welcome, Guest!</span>
+                <span class="function">greet</span>(<span class="string">"John"</span>)  <span class="comment"># Welcome, John!</span>
+              </div>
+
+              <h3>Multiple Return Values</h3>
+              <div class="code-block">
+                <span class="keyword">def</span> <span class="function">get_user_info</span>():
+                    name = <span class="string">"Alice"</span>
+                    age = <span class="number">25</span>
+                    <span class="keyword">return</span> name, age
+                
+                user_name, user_age = <span class="function">get_user_info</span>()
+                <span class="keyword">print</span>(user_name, user_age)
+              </div>
+            `
+        },
+        {
+          title: 'Lists and Dictionaries',
+          content: `
+              <h2>Lists & Dictionaries</h2>
+              <p>These are Python's most powerful data structures for storing collections.</p>
+
+              <h3>Lists (Ordered Collections)</h3>
+              <div class="code-block">
+                <span class="comment"># Create a list</span>
+                numbers = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>]
+                
+                <span class="comment"># Access elements (0-indexed)</span>
+                <span class="keyword">print</span>(numbers[<span class="number">0</span>])  <span class="comment"># 1</span>
+                <span class="keyword">print</span>(numbers[-<span class="number">1</span>])  <span class="comment"># 5 (last element)</span>
+                
+                <span class="comment"># Add elements</span>
+                numbers.append(<span class="number">6</span>)
+                
+                <span class="comment"># Remove elements</span>
+                numbers.remove(<span class="number">3</span>)
+                
+                <span class="comment"># Loop through list</span>
+                <span class="keyword">for</span> num <span class="keyword">in</span> numbers:
+                    <span class="keyword">print</span>(num)
+              </div>
+
+              <h3>Dictionaries (Key-Value Pairs)</h3>
+              <div class="code-block">
+                <span class="comment"># Create a dictionary</span>
+                person = {
+                    <span class="string">"name"</span>: <span class="string">"Alice"</span>,
+                    <span class="string">"age"</span>: <span class="number">25</span>,
+                    <span class="string">"city"</span>: <span class="string">"New York"</span>
+                }
+                
+                <span class="comment"># Access values</span>
+                <span class="keyword">print</span>(person[<span class="string">"name"</span>])  <span class="comment"># Alice</span>
+                <span class="keyword">print</span>(person.get(<span class="string">"age"</span>))  <span class="comment"># 25</span>
+                
+                <span class="comment"># Add or update</span>
+                person[<span class="string">"job"</span>] = <span class="string">"Engineer"</span>
+                
+                <span class="comment"># Loop through dictionary</span>
+                <span class="keyword">for</span> key, value <span class="keyword">in</span> person.items():
+                    <span class="keyword">print</span>(<span class="string">f"{key}: {value}"</span>)
+              </div>
+            `
+        },
+        {
+          title: 'Final Project: Todo App',
+          content: `
+              <h2>🎯 Final Project: Build a Todo App</h2>
+              <p>Let's apply everything you've learned to build a simple Todo application!</p>
+
+              <h3>Project Requirements</h3>
+              <ul>
+                <li>Add new tasks</li>
+                <li>View all tasks</li>
+                <li>Mark tasks as complete</li>
+                <li>Delete tasks</li>
+              </ul>
+
+              <h3>Complete Code</h3>
+              <div class="code-block">
+                <span class="comment"># Simple Todo App</span>
+                todos = []
+                
+                <span class="keyword">def</span> <span class="function">add_todo</span>(task):
+                    todos.append({<span class="string">"task"</span>: task, <span class="string">"done"</span>: <span class="keyword">False</span>})
+                    <span class="keyword">print</span>(<span class="string">f"Added: {task}"</span>)
+                
+                <span class="keyword">def</span> <span class="function">show_todos</span>():
+                    <span class="keyword">if</span> <span class="keyword">not</span> todos:
+                        <span class="keyword">print</span>(<span class="string">"No todos!"</span>)
+                        <span class="keyword">return</span>
+                    <span class="keyword">for</span> i, todo <span class="keyword">in</span> <span class="keyword">enumerate</span>(todos):
+                        status = <span class="string">"✓"</span> <span class="keyword">if</span> todo[<span class="string">"done"</span>] <span class="keyword">else</span> <span class="string">" "</span>
+                        <span class="keyword">print</span>(<span class="string">f"{i+1}. [{status}] {todo['task']}"</span>)
+                
+                <span class="keyword">def</span> <span class="function">mark_done</span>(index):
+                    <span class="keyword">if</span> <span class="number">0</span> <= index < <span class="keyword">len</span>(todos):
+                        todos[index][<span class="string">"done"</span>] = <span class="keyword">True</span>
+                        <span class="keyword">print</span>(<span class="string">f"Marked as done: {todos[index]['task']}"</span>)
+                
+                <span class="comment"># Use it!</span>
+                <span class="function">add_todo</span>(<span class="string">"Learn Python"</span>)
+                <span class="function">add_todo</span>(<span class="string">"Build a project"</span>)
+                <span class="function">show_todos</span>()
+                <span class="function">mark_done</span>(<span class="number">0</span>)
+                <span class="function">show_todos</span>()
+              </div>
+
+              <div class="success-box">
+                <strong>🎉 Congratulations!</strong> You've built a working Todo app. This is the foundation for many real-world applications!
+              </div>
+            `
+        }
+      ]
+    }];
+
+    // ============================================================
+    // STATE
+    // ============================================================
+    let currentUser = null;
+    let enrolledCourses = [];
+    let courseProgress = {};
+
+    // ============================================================
+    // AUTH
+    // ============================================================
+    const DEMO_USERS = {
+      'student@lessgooo.com': { password: 'password123', name: 'John Doe' },
+      'alice@example.com': { password: 'alice123', name: 'Alice Smith' }
+    };
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const msg = document.getElementById('loginMessage');
+
+      msg.classList.add('hidden');
+      document.getElementById('loginBtnText').classList.add('hidden');
+      document.getElementById('loginBtnSpinner').classList.remove('hidden');
+      document.getElementById('loginSubmitBtn').disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('loginBtnText').classList.remove('hidden');
+        document.getElementById('loginBtnSpinner').classList.add('hidden');
+        document.getElementById('loginSubmitBtn').disabled = false;
+
+        const userData = DEMO_USERS[email];
+        if (!userData) {
+          msg.className = 'mb-4 p-3 rounded-xl text-sm animate-slide-down bg-red-50 text-red-600';
+          msg.textContent = '❌ Account not found';
+          msg.classList.remove('hidden');
+          return;
+        }
+        if (userData.password !== password) {
+          msg.className = 'mb-4 p-3 rounded-xl text-sm animate-slide-down bg-red-50 text-red-600';
+          msg.textContent = '❌ Incorrect password';
+          msg.classList.remove('hidden');
+          return;
+        }
+
+        currentUser = { email, name: userData.name };
+        localStorage.setItem('lessgooo_user', JSON.stringify(currentUser));
+        updateUI();
+        closeLoginModal();
+        showToast(`✅ Welcome back, ${currentUser.name}!`);
+        showPage('home');
+        renderAllCourses();
+        renderMyCourses();
+      }, 600);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value.trim();
+      const msg = document.getElementById('registerMessage');
+
+      msg.classList.add('hidden');
+      document.getElementById('registerBtnText').classList.add('hidden');
+      document.getElementById('registerBtnSpinner').classList.remove('hidden');
+
+      setTimeout(() => {
+        document.getElementById('registerBtnText').classList.remove('hidden');
+        document.getElementById('registerBtnSpinner').classList.add('hidden');
+
+        if (!name || !email || !password) {
+          msg.className = 'mb-4 p-3 rounded-xl text-sm animate-slide-down bg-red-50 text-red-600';
+          msg.textContent = '❌ Please fill in all fields';
+          msg.classList.remove('hidden');
+          return;
+        }
+        if (DEMO_USERS[email]) {
+          msg.className = 'mb-4 p-3 rounded-xl text-sm animate-slide-down bg-red-50 text-red-600';
+          msg.textContent = '❌ Email already exists';
+          msg.classList.remove('hidden');
+          return;
+        }
+        if (password.length < 6) {
+          msg.className = 'mb-4 p-3 rounded-xl text-sm animate-slide-down bg-red-50 text-red-600';
+          msg.textContent = '❌ Password must be at least 6 characters';
+          msg.classList.remove('hidden');
+          return;
+        }
+
+        DEMO_USERS[email] = { password, name };
+        currentUser = { email, name };
+        localStorage.setItem('lessgooo_user', JSON.stringify(currentUser));
+        updateUI();
+        closeRegisterModal();
+        showToast(`🎉 Welcome, ${name}!`);
+        showPage('home');
+      }, 600);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem('lessgooo_user');
+      updateUI();
+      showToast('👋 Logged out');
+      showPage('home');
+    }
+
+    function updateUI() {
+      const auth = document.getElementById('authButtons');
+      const userMenu = document.getElementById('userMenu');
+      if (currentUser) {
+        auth.classList.add('hidden');
+        userMenu.classList.remove('hidden');
+        document.getElementById('userGreeting').textContent = `Hi, ${currentUser.name.split(' ')[0]}`;
+        document.getElementById('userInitial').textContent = currentUser.name.charAt(0).toUpperCase();
+        document.getElementById('profileInitial').textContent = currentUser.name.charAt(0).toUpperCase();
+        document.getElementById('profileName').textContent = currentUser.name;
+        document.getElementById('profileEmail').textContent = currentUser.email;
+      } else {
+        auth.classList.remove('hidden');
+        userMenu.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const existing = document.querySelector('.toast-notification');
+      if (existing) existing.remove();
+      const toast = document.createElement('div');
+      toast.className =
+        'toast-notification fixed bottom-20 left-1/2 -translate-x-1/2 bg-[#222222] text-white px-6 py-3 rounded-xl shadow-lg text-sm font-medium z-[1000] animate-slide-down';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.getElementById('loginMessage').classList.add('hidden');
+    }
+
+    function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
+
+    function openRegisterModal() { document.getElementById('registerModal').classList.remove('hidden'); }
+
+    function closeRegisterModal() { document.getElementById('registerModal').classList.add('hidden'); }
+
+    // ============================================================
+    // PAGE NAVIGATION
+    // ============================================================
+    function showPage(page) {
+      const pages = ['home', 'courses', 'mycourses', 'course-detail', 'community', 'certificates', 'profile'];
+      pages.forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      if (page === 'course-detail') {
+        document.getElementById('page-course-detail').classList.remove('hidden');
+      } else {
+        const el = document.getElementById(`page-${page}`);
+        if (el) el.classList.remove('hidden');
+      }
+
+      if (page === 'home') renderHomeCourses();
+      if (page === 'courses') renderAllCourses();
+      if (page === 'mycourses') renderMyCourses();
+      if (page === 'certificates') renderCertificates();
+      if (page === 'profile') updateProfileStats();
+    }
+
+    // ============================================================
+    // RENDER COURSES
+    // ============================================================
+    function renderCourses(containerId, courses) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (!courses || courses.length === 0) {
+        container.innerHTML =
+          `<div class="col-span-full text-center py-8 text-gray-400">No courses available</div>`;
+        return;
+      }
+
+      container.innerHTML = courses.map(c => `
+          <div class="bg-white rounded-xl shadow-card border border-gray-100/80 overflow-hidden hover:shadow-lg transition-smooth cursor-pointer course-card" onclick="openCourse(${c.id})">
+            <div class="h-36 bg-gradient-to-br ${c.color} flex items-center justify-center text-5xl ${c.iconColor}"><i class="${c.icon}"></i></div>
+            <div class="p-5">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="bg-[#2563EB]/10 text-[#2563EB] px-2.5 py-0.5 rounded-full font-semibold">${c.category}</span>
+                <span class="text-gray-400">•</span>
+                <span class="text-gray-500">${c.level}</span>
+              </div>
+              <h3 class="text-lg font-bold mt-1">${c.title}</h3>
+              <p class="text-sm text-gray-500 mt-1 line-clamp-2">${c.description}</p>
+              <div class="flex items-center justify-between mt-4 text-sm">
+                <span class="flex items-center gap-1 text-amber-500"><i class="fas fa-star"></i> ${c.rating}</span>
+                <span class="text-gray-400"><i class="far fa-clock"></i> ${c.duration}</span>
+                ${isEnrolled(c.id) ? '<span class="text-emerald text-xs font-semibold"><i class="fas fa-check-circle"></i> Enrolled</span>' : 
+                  `<button onclick="event.stopPropagation(); enrollCourse(${c.id})" class="btn-primary text-xs px-4 py-1.5 rounded-full shadow-sm">Enroll</button>`}
+              </div>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function renderHomeCourses() {
+      const top = COURSES.slice(0, 3);
+      renderCourses('home-courses', top);
+    }
+
+    function renderAllCourses() {
+      renderCourses('all-courses', COURSES);
+    }
+
+    function renderMyCourses() {
+      const container = document.getElementById('my-courses-list');
+      const enrolled = COURSES.filter(c => isEnrolled(c.id));
+
+      if (enrolled.length === 0) {
+        container.innerHTML = `
+            <div class="text-center py-12 text-gray-400 col-span-2">
+              <i class="fas fa-book-open text-4xl mb-3"></i>
+              <p>You haven't enrolled in any courses yet.</p>
+              <button onclick="showPage('courses')" class="btn-primary rounded-full px-6 py-2 mt-3 text-sm">Browse Courses</button>
+            </div>
+          `;
+        return;
+      }
+
+      container.innerHTML = enrolled.map(c => {
+        const progress = getCourseProgress(c.id);
+        return `
+            <div class="bg-white rounded-xl shadow-card p-6 border border-gray-100/80 cursor-pointer hover:shadow-lg transition-smooth" onclick="openCourse(${c.id})">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="text-3xl ${c.iconColor}"><i class="${c.icon}"></i></div>
+                <div>
+                  <h3 class="font-bold">${c.title}</h3>
+                  <p class="text-xs text-gray-500">${c.category} · ${c.level}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="flex-1">
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-[#2563EB] h-2 rounded-full progress-bar" style="width:${progress}%"></div>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold text-[#2563EB]">${progress}%</span>
+              </div>
+              <button onclick="event.stopPropagation(); openCourse(${c.id})" class="mt-3 text-sm text-[#2563EB] font-medium hover:underline">Continue Learning →</button>
+            </div>
+          `;
+      }).join('');
+    }
+
+    // ============================================================
+    // COURSE ACTIONS
+    // ============================================================
+    function isEnrolled(courseId) {
+      return enrolledCourses.includes(courseId);
+    }
+
+    function getCourseProgress(courseId) {
+      const prog = courseProgress[courseId];
+      if (!prog) return 0;
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course) return 0;
+      const completed = course.lessons.filter((l, i) => prog[i] === true).length;
+      return Math.round((completed / course.lessons.length) * 100);
+    }
+
+    function enrollCourse(courseId) {
+      if (!currentUser) {
+        openLoginModal();
+        return;
+      }
+      if (!enrolledCourses.includes(courseId)) {
+        enrolledCourses.push(courseId);
+        localStorage.setItem('lessgooo_enrolled', JSON.stringify(enrolledCourses));
+        const course = COURSES.find(c => c.id === courseId);
+        if (course) {
+          courseProgress[courseId] = course.lessons.map(() => false);
+          localStorage.setItem('lessgooo_progress', JSON.stringify(courseProgress));
+        }
+        showToast('🎉 Enrolled successfully!');
+        renderAllCourses();
+        renderMyCourses();
+        updateProfileStats();
+      }
+    }
+
+    function openCourse(courseId) {
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course) return;
+
+      if (!isEnrolled(courseId)) {
+        if (confirm(`Enroll in "${course.title}"?`)) {
+          enrollCourse(courseId);
+        }
+        return;
+      }
+
+      showPage('course-detail');
+      const container = document.getElementById('course-detail-content');
+      const prog = courseProgress[courseId] || course.lessons.map(() => false);
+      const progress = getCourseProgress(courseId);
+
+      let lessonsHTML = course.lessons.map((lesson, idx) => `
+          <div class="lesson-item ${prog[idx] ? 'completed' : ''} py-3 px-4 border-b border-gray-50 flex items-center justify-between hover:bg-gray-50 transition" onclick="scrollToLesson(${idx})">
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-medium text-gray-400">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="${prog[idx] ? 'text-gray-400 line-through' : 'text-gray-700'}">${lesson.title}</span>
+            </div>
+            <div>
+              ${prog[idx] ? '<span class="text-emerald text-sm"><i class="fas fa-check-circle"></i></span>' : '<span class="text-gray-300 text-sm"><i class="far fa-circle"></i></span>'}
+            </div>
+          </div>
+        `).join('');
+
+      let contentHTML = course.lessons.map((lesson, idx) => `
+          <div id="lesson-${idx}" class="lesson-content bg-white rounded-xl shadow-card p-8 mb-6">
+            ${lesson.content}
+            <div class="mt-6 flex items-center justify-between pt-6 border-t border-gray-100">
+              <div>
+                ${prog[idx] ? 
+                  '<span class="text-emerald font-medium"><i class="fas fa-check-circle"></i> Completed</span>' :
+                  `<button onclick="completeLesson(${course.id}, ${idx})" class="btn-primary px-6 py-2 rounded-full text-sm">Mark as Complete ✓</button>`
+                }
+              </div>
+              <div class="text-sm text-gray-400">
+                Lesson ${idx + 1} of ${course.lessons.length}
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+      container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <div class="lg:col-span-1">
+              <div class="bg-white rounded-xl shadow-card p-4 sticky top-24">
+                <h3 class="font-bold text-lg mb-3">${course.title}</h3>
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                  <div class="bg-[#2563EB] h-2 rounded-full progress-bar" style="width:${progress}%"></div>
+                </div>
+                <div class="text-xs text-gray-500 mb-3">${progress}% complete</div>
+                <div class="space-y-1 max-h-[60vh] overflow-y-auto">
+                  ${lessonsHTML}
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-3">
+              ${contentHTML}
+              <div class="flex justify-between mt-4">
+                <button onclick="closeCourseDetail()" class="btn-outline rounded-full px-6 py-2 text-sm">← Back</button>
+                ${progress === 100 ? `<button onclick="generateCertificate(${course.id})" class="btn-primary rounded-full px-6 py-2 text-sm"><i class="fas fa-award"></i> Get Certificate</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+    }
+
+    function scrollToLesson(idx) {
+      const el = document.getElementById(`lesson-${idx}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function completeLesson(courseId, lessonIdx) {
+      if (!courseProgress[courseId]) {
+        courseProgress[courseId] = COURSES.find(c => c.id === courseId).lessons.map(() => false);
+      }
+      courseProgress[courseId][lessonIdx] = true;
+      localStorage.setItem('lessgooo_progress', JSON.stringify(courseProgress));
+
+      const course = COURSES.find(c => c.id === courseId);
+      const progress = getCourseProgress(courseId);
+      showToast(`✅ Lesson completed! ${progress}% complete`);
+
+      openCourse(courseId);
+      renderMyCourses();
+      updateProfileStats();
+
+      if (progress === 100) {
+        setTimeout(() => {
+          showToast('🎉 Congratulations! You completed the course!');
+        }, 500);
+      }
+    }
+
+    function closeCourseDetail() {
+      showPage('mycourses');
+      renderMyCourses();
+    }
+
+    // ============================================================
+    // CERTIFICATES
+    // ============================================================
+    function renderCertificates() {
+      const container = document.getElementById('certificates-list');
+      const completed = COURSES.filter(c => getCourseProgress(c.id) === 100 && isEnrolled(c.id));
+
+      if (completed.length === 0) {
+        container.innerHTML = `
+            <div class="text-center py-12 text-gray-400 col-span-3">
+              <i class="fas fa-award text-4xl mb-3"></i>
+              <p>Complete courses to earn certificates</p>
+              <button onclick="showPage('mycourses')" class="btn-primary rounded-full px-6 py-2 mt-3 text-sm">Go to My Learning</button>
+            </div>
+          `;
+        return;
+      }
+
+      container.innerHTML = completed.map((c, i) => `
+          <div class="bg-white rounded-xl shadow-card p-6 border border-gray-100/80 text-center">
+            <div class="text-5xl mb-3 text-emerald"><i class="fas fa-certificate"></i></div>
+            <h3 class="font-bold">${c.title}</h3>
+            <p class="text-xs text-gray-500 mt-1">Issued to ${currentUser?.name || 'Student'}</p>
+            <p class="text-xs text-gray-400 mt-2">Certificate ID: CERT-${String(2026)}-${String(i+1).padStart(4, '0')}</p>
+            <div class="mt-4 flex justify-center gap-2">
+              <button onclick="showToast('📄 Certificate downloaded (PDF)')" class="btn-primary text-xs px-4 py-1.5 rounded-full"><i class="fas fa-download"></i> PDF</button>
+              <button onclick="showToast('🔗 Certificate shared on LinkedIn')" class="btn-outline text-xs px-4 py-1.5 rounded-full"><i class="fab fa-linkedin-in"></i> Share</button>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function generateCertificate(courseId) {
+      const course = COURSES.find(c => c.id === courseId);
+      if (!course) return;
+      showToast(`🎓 Certificate generated for "${course.title}"!`);
+      renderCertificates();
+    }
+
+    // ============================================================
+    // PROFILE STATS
+    // ============================================================
+    function updateProfileStats() {
+      const enrolled = COURSES.filter(c => isEnrolled(c.id));
+      const completed = COURSES.filter(c => getCourseProgress(c.id) === 100 && isEnrolled(c.id));
+      const avgProgress = enrolled.length > 0 ? Math.round(enrolled.reduce((sum, c) => sum + getCourseProgress(c.id), 0) / enrolled
+        .length) : 0;
+
+      document.getElementById('profileCourses').textContent = enrolled.length;
+      document.getElementById('profileCertificates').textContent = completed.length;
+      document.getElementById('profileProgress').textContent = avgProgress + '%';
+    }
+
+    // ============================================================
+    // KEYBOARD SHORTCUTS
+    // ============================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLoginModal();
+        closeRegisterModal();
+      }
+    });
+
+    // ============================================================
+    // INIT - LOAD SAVED STATE
+    // ============================================================
+    function init() {
+      // Load user
+      const savedUser = localStorage.getItem('lessgooo_user');
+      if (savedUser) {
+        try {
+          currentUser = JSON.parse(savedUser);
+          updateUI();
+        } catch (e) {
+          localStorage.removeItem('lessgooo_user');
+        }
+      }
+
+      // Load enrolled courses
+      const savedEnrolled = localStorage.getItem('lessgooo_enrolled');
+      if (savedEnrolled) {
+        try {
+          enrolledCourses = JSON.parse(savedEnrolled);
+        } catch (e) {
+          enrolledCourses = [];
+        }
+      }
+
+      // Load progress
+      const savedProgress = localStorage.getItem('lessgooo_progress');
+      if (savedProgress) {
+        try {
+          courseProgress = JSON.parse(savedProgress);
+        } catch (e) {
+          courseProgress = {};
+        }
+      }
+
+      showPage('home');
+    }
+
+    // Run init when page loads
+    init();
+
+    // Make functions globally accessible
+    window.openLoginModal = openLoginModal;
+    window.closeLoginModal = closeLoginModal;
+    window.openRegisterModal = openRegisterModal;
+    window.closeRegisterModal = closeRegisterModal;
+    window.handleLogin = handleLogin;
+    window.handleRegister = handleRegister;
+    window.logoutUser = logoutUser;
+    window.showPage = showPage;
+    window.openCourse = openCourse;
+    window.enrollCourse = enrollCourse;
+    window.completeLesson = completeLesson;
+    window.closeCourseDetail = closeCourseDetail;
+    window.generateCertificate = generateCertificate;
+    window.scrollToLesson = scrollToLesson;
+  </script>
+</body>
+</html>
